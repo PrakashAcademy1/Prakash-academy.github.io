@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRAKASH SERVICE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #16092b;
+      --bg-2: #0a0618;
+      --card: rgba(29, 15, 58, 0.88);
+      --border: rgba(217, 70, 239, 0.35);
+      --pink: #ec4899;
+      --purple: #9333ea;
+      --gold: #facc15;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2e1065 0%, var(--bg-1) 45%, var(--bg-2) 100%);
+      color: var(--text);
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #star-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 22px 14px 48px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.45), rgba(219, 39, 119, 0.32));
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      border-radius: 18px;
+      padding: 20px 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #fff;
+      text-shadow: 0 0 18px rgba(244, 114, 182, 0.45);
+    }
+
+    .hero-sub {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-top: 6px;
+    }
+
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 18px 0 12px;
+      color: #fff;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .video-card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: left;
+      color: #f8fafc;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      background: #090514;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .thumb-wrap:hover .play-overlay {
+      background: rgba(0, 0, 0, 0.42);
+    }
+
+    .play-triangle {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 22px 0 22px 38px;
+      border-color: transparent transparent transparent rgba(255, 255, 255, 0.94);
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.65));
+      margin-left: 6px;
+    }
+
+    .video-player-box {
+      display: none;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 114, 182, 0.5);
+      background: #000;
+    }
+
+    .video-player-box.active {
+      display: block;
+    }
+
+    .video-player-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .watch-hint {
+      font-size: 0.84rem;
+      color: var(--gold);
+      margin: 10px 0 12px;
+      font-weight: 700;
+    }
+
+    .promo-box {
+      background: rgba(15, 7, 34, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 13px 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(30, 14, 62, 0.85);
+      border: 1px solid rgba(244, 114, 182, 0.3);
+      border-radius: 11px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .copy-meta {
+      min-width: 0;
+    }
+
+    .copy-meta small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .copy-meta strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .btn-copy {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(135deg, #ec4899, #9333ea);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-register {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #090514;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.28);
+    }
+
+    .app-download-btn {
+      display: block;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      margin: 18px 0 22px;
+      box-shadow: 0 8px 22px rgba(239, 68, 68, 0.35);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .social-btn {
+      padding: 14px 12px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #c026d3, #db2777);
+      color: #fff;
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 6px 18px rgba(192, 38, 211, 0.35);
+    }
+
+    .social-btn.wide {
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid #22c55e;
+      color: #bbf7d0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="star-canvas"></canvas>
+
+  <div class="container">
+    <div class="hero-banner">
+      <div class="hero-title">💎 PRAKASH SERVICE 💎</div>
+      <div class="hero-sub">Welcome to our Premium Service</div>
+    </div>
+
+    <div class="section-heading">🎬 Our Videos</div>
+
+    <!-- 1. 888Starz Account Create -->
+    <div class="video-card">
+      <div class="video-card-title">🎥 888Starz Account Create</div>
+
+      <div class="thumb-wrap" id="thumb-888starz" onclick="playVideo('888starz', 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+        <img src="https://res.cloudinary.com/lxpwsptv/image/upload/v1798639929/file_0000000040ac921196114cc7f333f78b_b9vvld.png" alt="888Starz Account Create Thumbnail" />
+        <div class="play-overlay">
+          <div class="play-triangle"></div>
+        </div>
+      </div>
+
+      <div class="video-player-box" id="player-888starz"></div>
+      <div class="watch-hint">▶ Click thumbnail to watch</div>
+
+      <div class="promo-box">
+        <div class="copy-row">
+          <div class="copy-meta">
+            <small>Promo Code</small>
+            <strong id="code-888starz">PV8</strong>
+          </div>
+          <button class="btn-copy" onclick="copyText('code-888starz')">📋 Copy Code</button>
+        </div>
+
+        <a class="btn-register" href="https://top100bonus.com/L?tag=d_5301674m_132659c_&site=5301674&ad=132659" target="_blank" rel="noopener noreferrer">
+          🔗 Register Link
+        </a>
+      </div>
+    </div>
+
+    <!-- 2. 1XBet Account Create -->
+    <div class="video-card">
+      <div class="video-card-title">🎥 1XBet Account Create</div>
+
+      <div class="thumb-wrap" id="thumb-1xbet" onclick="playVideo('1xbet', 'https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=1')">
+        <img src="https://res.cloudinary.com/lxpwsptv/image/upload/v1798639650/file_00000000a6d482078e5c3a348cce3955_odxbnp.png" alt="1XBet Account Create Thumbnail" />
+        <div class="play-overlay">
+          <div class="play-triangle"></div>
+        </div>
+      </div>
+
+      <div class="video-player-box" id="player-1xbet"></div>
+      <div class="watch-hint">▶ Click thumbnail to watch</div>
+
+      <div class="promo-box">
+        <div class="copy-row">
+          <div class="copy-meta">
+            <small>Promo Code</small>
+            <strong id="code-1xbet">VIDUBOY</strong>
+          </div>
+          <button class="btn-copy" onclick="copyText('code-1xbet')">📋 Copy Code</button>
+        </div>
+
+        <a class="btn-register" href="https://reffpa.com/L?tag=d_5903090m_97c_&site=5903090&ad=97" target="_blank" rel="noopener noreferrer">
+          🔗 Register Link
+        </a>
+      </div>
+    </div>
+
+    <!-- 3. DBBet Register Video -->
+    <div class="video-card">
+      <div class="video-card-title">🎥 DBBet Register Video</div>
+
+      <div class="thumb-wrap" id="thumb-dbbet" onclick="playVideo('dbbet', 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+        <img src="https://res.cloudinary.com/lxpwsptv/image/upload/v1798640283/file_0000000031849211b0911501d49f8d40_kpcc0o.png" alt="DBBet Register Video Thumbnail" />
+        <div class="play-overlay">
+          <div class="play-triangle"></div>
+        </div>
+      </div>
+
+      <div class="video-player-box" id="player-dbbet"></div>
+      <div class="watch-hint">▶ Click thumbnail to watch</div>
+
+      <div class="promo-box">
+        <div class="copy-row">
+          <div class="copy-meta">
+            <small>Promo Code</small>
+            <strong id="code-dbbet">PRAKASH4</strong>
+          </div>
+          <button class="btn-copy" onclick="copyText('code-dbbet')">📋 Copy Code</button>
+        </div>
+
+        <a class="btn-register" href="https://refpa96317.com/L?tag=d_4468460m_11213c_&site=4468460&ad=11213" target="_blank" rel="noopener noreferrer">
+          🔗 Register Link
+        </a>
+      </div>
+    </div>
+
+    <!-- 4. LuckyPari Register Video -->
+    <div class="video-card">
+      <div class="video-card-title">🎥 LuckyPari Register Video</div>
+
+      <div class="thumb-wrap" id="thumb-luckypari" onclick="playVideo('luckypari', 'https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=1')">
+        <img src="https://res.cloudinary.com/lxpwsptv/image/upload/v1798640283/file_000000005bc8921190a6830ae24f41ee_aauun0.png" alt="LuckyPari Register Video Thumbnail" />
+        <div class="play-overlay">
+          <div class="play-triangle"></div>
+        </div>
+      </div>
+
+      <div class="video-player-box" id="player-luckypari"></div>
+      <div class="watch-hint">▶ Click thumbnail to watch</div>
+
+      <div class="promo-box">
+        <div class="copy-row">
+          <div class="copy-meta">
+            <small>Promo Code</small>
+            <strong id="code-luckypari">PV8</strong>
+          </div>
+          <button class="btn-copy" onclick="copyText('code-luckypari')">📋 Copy Code</button>
+        </div>
+
+        <a class="btn-register" href="https://refpa-09249.com/L?tag=d_5406903m_147536c_&site=5406903&ad=147536" target="_blank" rel="noopener noreferrer">
+          🔗 Register Link
+        </a>
+      </div>
+    </div>
+
+    <a href="https://example.com/aviator-crash-signal-app.apk" target="_blank" rel="noopener noreferrer" class="app-download-btn">
+      ⬇ Aviator &amp; Crash Signal App
+    </a>
+
+    <div class="section-heading">📲 Contact Us</div>
+    <div class="social-grid">
+      <a href="https://whatsapp.com/channel/" target="_blank" rel="noopener noreferrer" class="social-btn">🟢 WhatsApp Group</a>
+      <a href="https://www.youtube.com/@gameingprakashsrilanka" target="_blank" rel="noopener noreferrer" class="social-btn">▶ Contact Us</a>
+      <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="social-btn wide">📡 Signal Channel</a>
+    </div>
+
+    <footer>© 2026 PRAKASH SERVICE 💎</footer>
+  </div>
+
+  <div class="toast" id="toast">✅ Copied!</div>
+
+  <script>
+    function playVideo(key, embedUrl) {
+      const thumb = document.getElementById('thumb-' + key);
+      const player = document.getElementById('player-' + key);
+      thumb.style.display = 'none';
+      player.innerHTML = `<iframe src="${embedUrl}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      player.classList.add('active');
+    }
+
+    function copyText(id) {
+      const text = document.getElementById(id).textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = '✅ Copied: ' + text;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+
+    const canvas = document.getElementById('star-canvas');
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      dots = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.7,
+        vy: Math.random() * 0.6 + 0.25,
+        a: Math.random() * 0.7 + 0.2
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const d of dots) {
+        d.y += d.vy;
+        if (d.y > canvas.height) { d.y = 0; d.x = Math.random() * canvas.width; }
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(244, 114, 182, ${d.a})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>
