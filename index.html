@@ -158,16 +158,72 @@
       display: block;
     }
 
-    .video-player-box iframe {
+    .video-player-box iframe,
+    .video-player-box video {
       width: 100%;
       height: 100%;
       border: 0;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+
+    /* YouTube-style Views & Like Bar */
+    .video-stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 0 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(15, 7, 34, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.84rem;
+    }
+
+    .views-info {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .views-info span.count-num {
+      color: #fff;
+    }
+
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 114, 182, 0.4);
+      background: rgba(30, 14, 62, 0.9);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .like-btn:hover {
+      border-color: var(--pink);
+    }
+
+    .like-btn.liked {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      border-color: #f9a8d4;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(236, 72, 153, 0.45);
     }
 
     .watch-hint {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       color: var(--gold);
-      margin: 10px 0 12px;
+      margin: 4px 0 12px;
       font-weight: 700;
     }
 
@@ -324,7 +380,7 @@
     <div class="video-card">
       <div class="video-card-title">🎥 888Starz Account Create</div>
 
-      <div class="thumb-wrap" id="thumb-888starz" onclick="playVideo('888starz', 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+      <div class="thumb-wrap" id="thumb-888starz" onclick="playVideo('888starz', 'iframe', 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
         <img src="https://res.cloudinary.com/lxpwsptv/image/upload/v1798639929/file_0000000040ac921196114cc7f333f78b_b9vvld.png" alt="888Starz Account Create Thumbnail" />
         <div class="play-overlay">
           <div class="play-triangle"></div>
@@ -332,7 +388,14 @@
       </div>
 
       <div class="video-player-box" id="player-888starz"></div>
-      <div class="watch-hint">▶ Click thumbnail to watch</div>
+
+      <div class="video-stats-bar">
+        <div class="views-info">👁️ <span class="count-num" id="views-888starz">0</span> views</div>
+        <button class="like-btn" id="like-btn-888starz" onclick="toggleLike('888starz')">
+          👍 <span id="like-count-888starz">0</span>
+        </button>
+      </div>
+      <div class="watch-hint">▶ Click thumbnail to watch (60s watch = 1 view)</div>
 
       <div class="promo-box">
         <div class="copy-row">
@@ -349,11 +412,11 @@
       </div>
     </div>
 
-    <!-- 2. 1XBet Account Create -->
+    <!-- 2. 1XBet Account Create (Cloudinary MP4 Video) -->
     <div class="video-card">
       <div class="video-card-title">🎥 1XBet Account Create</div>
 
-      <div class="thumb-wrap" id="thumb-1xbet" onclick="playVideo('1xbet', 'https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=1')">
+      <div class="thumb-wrap" id="thumb-1xbet" onclick="playVideo('1xbet', 'mp4', 'https://res.cloudinary.com/lxpwsptv/video/upload/v1798642743/InShot_20261230_202332832_wtuugw.mp4')">
         <img src="https://res.cloudinary.com/lxpwsptv/image/upload/v1798639650/file_00000000a6d482078e5c3a348cce3955_odxbnp.png" alt="1XBet Account Create Thumbnail" />
         <div class="play-overlay">
           <div class="play-triangle"></div>
@@ -361,7 +424,14 @@
       </div>
 
       <div class="video-player-box" id="player-1xbet"></div>
-      <div class="watch-hint">▶ Click thumbnail to watch</div>
+
+      <div class="video-stats-bar">
+        <div class="views-info">👁️ <span class="count-num" id="views-1xbet">0</span> views</div>
+        <button class="like-btn" id="like-btn-1xbet" onclick="toggleLike('1xbet')">
+          👍 <span id="like-count-1xbet">0</span>
+        </button>
+      </div>
+      <div class="watch-hint">▶ Click thumbnail to watch (60s watch = 1 view)</div>
 
       <div class="promo-box">
         <div class="copy-row">
@@ -382,7 +452,7 @@
     <div class="video-card">
       <div class="video-card-title">🎥 DBBet Register Video</div>
 
-      <div class="thumb-wrap" id="thumb-dbbet" onclick="playVideo('dbbet', 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
+      <div class="thumb-wrap" id="thumb-dbbet" onclick="playVideo('dbbet', 'iframe', 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1')">
         <img src="https://res.cloudinary.com/lxpwsptv/image/upload/v1798640283/file_0000000031849211b0911501d49f8d40_kpcc0o.png" alt="DBBet Register Video Thumbnail" />
         <div class="play-overlay">
           <div class="play-triangle"></div>
@@ -390,7 +460,14 @@
       </div>
 
       <div class="video-player-box" id="player-dbbet"></div>
-      <div class="watch-hint">▶ Click thumbnail to watch</div>
+
+      <div class="video-stats-bar">
+        <div class="views-info">👁️ <span class="count-num" id="views-dbbet">0</span> views</div>
+        <button class="like-btn" id="like-btn-dbbet" onclick="toggleLike('dbbet')">
+          👍 <span id="like-count-dbbet">0</span>
+        </button>
+      </div>
+      <div class="watch-hint">▶ Click thumbnail to watch (60s watch = 1 view)</div>
 
       <div class="promo-box">
         <div class="copy-row">
@@ -411,7 +488,7 @@
     <div class="video-card">
       <div class="video-card-title">🎥 LuckyPari Register Video</div>
 
-      <div class="thumb-wrap" id="thumb-luckypari" onclick="playVideo('luckypari', 'https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=1')">
+      <div class="thumb-wrap" id="thumb-luckypari" onclick="playVideo('luckypari', 'iframe', 'https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=1')">
         <img src="https://res.cloudinary.com/lxpwsptv/image/upload/v1798640283/file_000000005bc8921190a6830ae24f41ee_aauun0.png" alt="LuckyPari Register Video Thumbnail" />
         <div class="play-overlay">
           <div class="play-triangle"></div>
@@ -419,7 +496,14 @@
       </div>
 
       <div class="video-player-box" id="player-luckypari"></div>
-      <div class="watch-hint">▶ Click thumbnail to watch</div>
+
+      <div class="video-stats-bar">
+        <div class="views-info">👁️ <span class="count-num" id="views-luckypari">0</span> views</div>
+        <button class="like-btn" id="like-btn-luckypari" onclick="toggleLike('luckypari')">
+          👍 <span id="like-count-luckypari">0</span>
+        </button>
+      </div>
+      <div class="watch-hint">▶ Click thumbnail to watch (60s watch = 1 view)</div>
 
       <div class="promo-box">
         <div class="copy-row">
@@ -453,24 +537,125 @@
   <div class="toast" id="toast">✅ Copied!</div>
 
   <script>
-    function playVideo(key, embedUrl) {
+    const VIDEO_KEYS = ['888starz', '1xbet', 'dbbet', 'luckypari'];
+    const watchTimers = {};
+    const viewCountedInSession = {};
+
+    function getStats() {
+      const saved = JSON.parse(localStorage.getItem('pas_video_stats') || 'null');
+      if (saved && typeof saved === 'object') return saved;
+      return {
+        '888starz': { views: 0, likes: 0, liked: false },
+        '1xbet': { views: 0, likes: 0, liked: false },
+        'dbbet': { views: 0, likes: 0, liked: false },
+        'luckypari': { views: 0, likes: 0, liked: false }
+      };
+    }
+
+    function saveStats(stats) {
+      localStorage.setItem('pas_video_stats', JSON.stringify(stats));
+    }
+
+    function renderStats() {
+      const stats = getStats();
+      VIDEO_KEYS.forEach(key => {
+        if (!stats[key]) stats[key] = { views: 0, likes: 0, liked: false };
+        document.getElementById('views-' + key).textContent = stats[key].views;
+        document.getElementById('like-count-' + key).textContent = stats[key].likes;
+        document.getElementById('like-btn-' + key).classList.toggle('liked', !!stats[key].liked);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function incrementViewOnce(key) {
+      if (viewCountedInSession[key]) return;
+      viewCountedInSession[key] = true;
+      const stats = getStats();
+      if (!stats[key]) stats[key] = { views: 0, likes: 0, liked: false };
+      stats[key].views += 1;
+      saveStats(stats);
+      renderStats();
+      showToast('👁️ 1 View counted!');
+    }
+
+    function toggleLike(key) {
+      const stats = getStats();
+      if (!stats[key]) stats[key] = { views: 0, likes: 0, liked: false };
+      if (stats[key].liked) {
+        stats[key].liked = false;
+        stats[key].likes = Math.max(0, stats[key].likes - 1);
+      } else {
+        stats[key].liked = true;
+        stats[key].likes += 1;
+      }
+      saveStats(stats);
+      renderStats();
+    }
+
+    function playVideo(key, type, url) {
       const thumb = document.getElementById('thumb-' + key);
       const player = document.getElementById('player-' + key);
       thumb.style.display = 'none';
-      player.innerHTML = `<iframe src="${embedUrl}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
       player.classList.add('active');
+
+      if (watchTimers[key]) {
+        clearInterval(watchTimers[key]);
+        delete watchTimers[key];
+      }
+
+      if (type === 'mp4') {
+        player.innerHTML = `<video id="vid-${key}" src="${url}" controls autoplay playsinline></video>`;
+        const vid = document.getElementById('vid-' + key);
+        let watchedSeconds = 0;
+        let lastTime = 0;
+
+        vid.addEventListener('play', () => {
+          lastTime = vid.currentTime;
+        });
+
+        vid.addEventListener('timeupdate', () => {
+          if (!vid.paused && !viewCountedInSession[key]) {
+            const delta = vid.currentTime - lastTime;
+            if (delta > 0 && delta < 2.5) {
+              watchedSeconds += delta;
+            }
+            lastTime = vid.currentTime;
+            if (watchedSeconds >= 60) {
+              incrementViewOnce(key);
+            }
+          }
+        });
+      } else {
+        player.innerHTML = `<iframe src="${url}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        let watchedSeconds = 0;
+        watchTimers[key] = setInterval(() => {
+          if (document.hidden) return;
+          watchedSeconds += 1;
+          if (watchedSeconds >= 60) {
+            clearInterval(watchTimers[key]);
+            delete watchTimers[key];
+            incrementViewOnce(key);
+          }
+        }, 1000);
+      }
     }
 
     function copyText(id) {
       const text = document.getElementById(id).textContent.trim();
       navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById('toast');
-        toast.textContent = '✅ Copied: ' + text;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2200);
+        showToast('✅ Copied: ' + text);
       });
     }
 
+    renderStats();
+
+    // Animated background dots
     const canvas = document.getElementById('star-canvas');
     const ctx = canvas.getContext('2d');
     let dots = [];
